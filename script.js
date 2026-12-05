@@ -25,16 +25,22 @@ function updateCountdown() {
     : now < graduationDayEnd
       ? "It's graduation day! Congratulations, Nobo!"
       : "Congratulations, graduate!";
-  const surpriseUnlocked = now >= graduationTime;
+  const surpriseAccessible = now >= graduationTime && now < graduationDayEnd;
 
-  welcomeButton.disabled = !surpriseUnlocked;
+  welcomeButton.disabled = !surpriseAccessible;
   welcomeButton.setAttribute(
     "aria-label",
-    surpriseUnlocked ? "Open your graduation surprise" : "Your surprise opens on 11 December 2026"
+    surpriseAccessible
+      ? "Open your graduation surprise"
+      : now < graduationTime
+        ? "Your surprise opens on 11 December 2026"
+        : "The surprise was only available on 11 December 2026"
   );
-  welcomeButton.querySelector("[data-button-label]").textContent = surpriseUnlocked
+  welcomeButton.querySelector("[data-button-label]").textContent = surpriseAccessible
     ? "Open my surprise"
-    : "Opens on graduation day";
+    : now < graduationTime
+      ? "Opens on graduation day"
+      : "Surprise day has passed";
 
   document.querySelectorAll("[data-countdown]").forEach((countdown) => {
     Object.entries(values).forEach(([unit, value]) => {
@@ -136,7 +142,8 @@ function launchConfetti() {
 }
 
 welcomeButton.addEventListener("click", () => {
-  if (Date.now() < graduationTime) {
+  const now = Date.now();
+  if (now < graduationTime || now >= graduationDayEnd) {
     return;
   }
 
