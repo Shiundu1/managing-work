@@ -217,6 +217,20 @@ input {
   box-shadow: 0 14px 30px rgba(241, 213, 138, 0.18);
 }
 
+.welcome-button:disabled,
+.welcome-button:disabled:hover {
+  color: #707783;
+  background: #d7d9de;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.welcome-button:disabled .button-arrow {
+  color: #707783;
+  background: #f0f1f3;
+}
+
 .button-arrow {
   display: grid;
   width: 42px;
