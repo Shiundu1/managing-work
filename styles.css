@@ -141,9 +141,57 @@ input {
 }
 
 .welcome-text {
-  margin: 1.2rem 0 2rem;
+  margin: 1.2rem 0 1.4rem;
   color: #d9dfeb;
   font-style: italic;
+}
+
+.countdown {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.welcome-countdown {
+  margin: 0 auto 1.5rem;
+  max-width: 430px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.countdown-unit {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.65rem 0.3rem;
+  border: 1px solid rgba(241, 213, 138, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.countdown-unit strong {
+  color: var(--gold-light);
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.countdown-unit span {
+  color: #d9dfeb;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.countdown-status {
+  margin: 0.75rem 0 0;
+  color: #d9dfeb;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .welcome-button {
@@ -266,12 +314,35 @@ input {
 }
 
 .school {
-  margin: 1.6rem 0;
+  margin: 1.6rem 0 0.9rem;
   font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(0.82rem, 2vw, 1rem);
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.hero-countdown {
+  max-width: 410px;
+  margin-bottom: 1.4rem;
+}
+
+.hero-countdown .countdown-grid {
+  gap: 0.45rem;
+}
+
+.hero-countdown .countdown-unit {
+  border-color: rgba(216, 172, 80, 0.4);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.hero-countdown .countdown-unit strong {
+  color: var(--navy);
+}
+
+.hero-countdown .countdown-unit span,
+.hero-countdown .countdown-status {
+  color: #697183;
 }
 
 .achievement-pill {
@@ -560,7 +631,27 @@ footer strong {
 
 @media (max-width: 520px) {
   .welcome-card {
-    padding-inline: 1rem;
+    padding: 2rem 1rem;
+  }
+
+  .welcome-text {
+    margin-bottom: 1rem;
+  }
+
+  .welcome-countdown {
+    margin-bottom: 1rem;
+  }
+
+  .countdown-grid {
+    gap: 0.35rem;
+  }
+
+  .countdown-unit {
+    padding: 0.55rem 0.2rem;
+  }
+
+  .countdown-unit span {
+    font-size: 0.52rem;
   }
 
   .hero {

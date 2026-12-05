@@ -5,8 +5,36 @@ const canvas = document.querySelector("#confetti-canvas");
 const context = canvas.getContext("2d");
 
 const colors = ["#d8ac50", "#f1d58a", "#e16d5b", "#ffffff", "#5a71a6"];
+const graduationTime = Date.parse("2026-12-11T00:00:00+03:00");
+const graduationDayEnd = Date.parse("2026-12-12T00:00:00+03:00");
 let particles = [];
 let animationFrame = null;
+
+function updateCountdown() {
+  const now = Date.now();
+  const remaining = Math.max(0, graduationTime - now);
+  const totalSeconds = Math.floor(remaining / 1000);
+  const values = {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60,
+  };
+  const status = now < graduationTime
+    ? "Graduation day · 11 December 2026"
+    : now < graduationDayEnd
+      ? "It's graduation day! Congratulations, Nobo!"
+      : "Congratulations, graduate!";
+
+  document.querySelectorAll("[data-countdown]").forEach((countdown) => {
+    Object.entries(values).forEach(([unit, value]) => {
+      const element = countdown.querySelector(`[data-unit="${unit}"]`);
+      element.textContent = unit === "days" ? String(value) : String(value).padStart(2, "0");
+    });
+
+    countdown.querySelector("[data-countdown-status]").textContent = status;
+  });
+}
 
 function resizeCanvas() {
   const scale = window.devicePixelRatio || 1;
@@ -121,4 +149,6 @@ document.querySelectorAll("[data-photo]").forEach((image) => {
 });
 
 resizeCanvas();
+updateCountdown();
+window.setInterval(updateCountdown, 1000);
 window.addEventListener("resize", resizeCanvas);
