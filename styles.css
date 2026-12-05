@@ -231,6 +231,14 @@ input {
   background: #f0f1f3;
 }
 
+.unlock-note {
+  margin: 0.7rem 0 0;
+  color: #aeb8c9;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.66rem;
+  line-height: 1.5;
+}
+
 .button-arrow {
   display: grid;
   width: 42px;
