@@ -1,0 +1,124 @@
+const welcomeScreen = document.querySelector("#welcome-screen");
+const welcomeButton = document.querySelector("#welcome-button");
+const celebration = document.querySelector("#celebration");
+const canvas = document.querySelector("#confetti-canvas");
+const context = canvas.getContext("2d");
+
+const colors = ["#d8ac50", "#f1d58a", "#e16d5b", "#ffffff", "#5a71a6"];
+let particles = [];
+let animationFrame = null;
+
+function resizeCanvas() {
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = window.innerWidth * scale;
+  canvas.height = window.innerHeight * scale;
+  context.setTransform(scale, 0, 0, scale, 0, 0);
+}
+
+function createCannon(side) {
+  const originX = side === "left" ? window.innerWidth * 0.12 : window.innerWidth * 0.88;
+  const originY = window.innerHeight * 0.82;
+
+  for (let index = 0; index < 150; index += 1) {
+    const angle = side === "left"
+      ? -Math.PI * (0.12 + Math.random() * 0.35)
+      : -Math.PI * (0.65 + Math.random() * 0.35);
+    const speed = 8 + Math.random() * 11;
+
+    particles.push({
+      x: originX,
+      y: originY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      gravity: 0.28 + Math.random() * 0.12,
+      drag: 0.985,
+      size: 5 + Math.random() * 8,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rotation: Math.random() * Math.PI,
+      rotationSpeed: (Math.random() - 0.5) * 0.25,
+      shape: Math.random() > 0.72 ? "circle" : "rectangle",
+      life: 180 + Math.random() * 70,
+    });
+  }
+}
+
+function animateConfetti() {
+  context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  particles = particles.filter((particle) => particle.life > 0);
+
+  particles.forEach((particle) => {
+    particle.vx *= particle.drag;
+    particle.vy = particle.vy * particle.drag + particle.gravity;
+    particle.x += particle.vx;
+    particle.y += particle.vy;
+    particle.rotation += particle.rotationSpeed;
+    particle.life -= 1;
+
+    context.save();
+    context.translate(particle.x, particle.y);
+    context.rotate(particle.rotation);
+    context.globalAlpha = Math.min(1, particle.life / 35);
+    context.fillStyle = particle.color;
+
+    if (particle.shape === "circle") {
+      context.beginPath();
+      context.arc(0, 0, particle.size / 2, 0, Math.PI * 2);
+      context.fill();
+    } else {
+      context.fillRect(
+        -particle.size / 2,
+        -particle.size / 3,
+        particle.size,
+        particle.size * 0.66
+      );
+    }
+
+    context.restore();
+  });
+
+  if (particles.length > 0) {
+    animationFrame = requestAnimationFrame(animateConfetti);
+  } else {
+    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    animationFrame = null;
+  }
+}
+
+function launchConfetti() {
+  createCannon("left");
+  createCannon("right");
+
+  window.setTimeout(() => createCannon("left"), 180);
+  window.setTimeout(() => createCannon("right"), 180);
+
+  if (!animationFrame) {
+    animateConfetti();
+  }
+}
+
+welcomeButton.addEventListener("click", () => {
+  welcomeScreen.classList.add("is-opening");
+  celebration.classList.add("is-visible");
+  celebration.setAttribute("aria-hidden", "false");
+  launchConfetti();
+
+  window.setTimeout(() => {
+    welcomeScreen.hidden = true;
+  }, 720);
+});
+
+document.querySelectorAll("[data-photo]").forEach((image) => {
+  const showPlaceholder = () => {
+    image.style.display = "none";
+  };
+
+  image.addEventListener("error", showPlaceholder);
+
+  if (image.complete && image.naturalWidth === 0) {
+    showPlaceholder();
+  }
+});
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
