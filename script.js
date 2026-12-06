@@ -158,14 +158,30 @@ welcomeButton.addEventListener("click", () => {
 });
 
 document.querySelectorAll("[data-photo]").forEach((image) => {
-  const showPlaceholder = () => {
-    image.style.display = "none";
+  const placeholder = image.parentElement.querySelector(".portrait-placeholder");
+
+  const showPhoto = () => {
+    if (placeholder) {
+      placeholder.hidden = true;
+    }
   };
 
+  const showPlaceholder = () => {
+    image.style.display = "none";
+    if (placeholder) {
+      placeholder.hidden = false;
+    }
+  };
+
+  image.addEventListener("load", showPhoto);
   image.addEventListener("error", showPlaceholder);
 
-  if (image.complete && image.naturalWidth === 0) {
-    showPlaceholder();
+  if (image.complete) {
+    if (image.naturalWidth === 0) {
+      showPlaceholder();
+    } else {
+      showPhoto();
+    }
   }
 });
 
