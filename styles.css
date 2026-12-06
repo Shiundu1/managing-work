@@ -434,6 +434,10 @@ input {
   text-transform: uppercase;
 }
 
+.portrait-placeholder[hidden] {
+  display: none;
+}
+
 .placeholder-cap {
   color: var(--gold);
   font-size: 2.8rem;
